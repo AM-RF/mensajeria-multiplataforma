@@ -1,0 +1,8 @@
+# RPC Functions
+
+1. get_my_chatrooms(): Obtiene lista de chats con último mensaje y contador de no leídos.
+2. check_chatroom_exist(current_id, friend_id): Obtiene o crea un chatroom entre dos usuarios.
+3. get_chatroom_messages_v2(friend_id_arg): Obtiene mensajes agrupados por fecha y marca como leídos.
+4. despacho_de_mensaje(mensajito): Inserta mensaje y asegura existencia de chatroom.
+5. delete_message(p_message_id): Soft delete de mensaje propio.
+6. delete_soft_chatroom(session, chatroom_id): Marcado masivo de mensajes como eliminados en un chat.

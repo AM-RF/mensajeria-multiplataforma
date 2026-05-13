@@ -1,0 +1,30 @@
+# Database Schema
+
+## Table: profiles
+- id (uuid, primary key) - References auth.users
+- full_name (text)
+- created_at (timestamptz)
+
+## Table: chatrooms
+- id (uuid, primary key)
+- remitente (uuid) - FK -> profiles.id
+- destinatario (uuid) - FK -> profiles.id
+- created_at (timestamptz)
+- UNIQUE(remitente, destinatario)
+
+## Table: messages
+- id (uuid, primary key)
+- created_at (timestamptz)
+- chatroom_id (uuid) - FK -> chatrooms.id
+- remitente (uuid) - FK -> profiles.id
+- destinatario (uuid) - FK -> profiles.id
+- body (text, max 300)
+- is_leido (boolean)
+- msg_type (smallint) - 1: Text, 0: Deleted
+- id_ref (uuid) - Self-reference
+- msg_extra_data (jsonb)
+
+## RLS Policies
+- Profiles: Public read, own write.
+- Chatrooms: Participants only.
+- Messages: Participants only.
